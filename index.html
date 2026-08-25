@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variante O — Casa di produzione</title>
+<meta name="description" content="Variante O è una casa di produzione cinematografica e televisiva che mette gli autori al centro. Sviluppiamo IP originali per il cinema, la serialità e il documentario.">
+<meta property="og:title" content="Variante O — Casa di produzione">
+<meta property="og:description" content="Sviluppiamo IP originali per il cinema, la serialità e il documentario. Gli autori al centro.">
+<meta property="og:locale" content="it_IT">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.variante-o.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1013;
+  --ink-2:#15181D;
+  --line:#2A2E36;
+  --ivory:#EFEAE0;
+  --mute:#8C8880;
+  --brass:#B08D57;
+  --ember:#D8632B;
+  --display:"Bodoni Moda",Georgia,serif;
+  --body:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px);
+  --maxw:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--ivory);
+  font-family:var(--body);font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+/* ---------- utility type ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);
+}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px var(--pad);gap:10px;
+  background:rgba(14,16,19,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s ease;
+}
+.nav.is-stuck{border-bottom-color:var(--line)}
+.nav__brand{
+  font-family:var(--display);font-size:17px;letter-spacing:.06em;
+  text-decoration:none;display:flex;align-items:center;gap:9px;
+}
+.nav__dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--brass)}
+.nav__links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav__links a{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;color:var(--mute);transition:color .2s ease;
+}
+.nav__links a:hover{color:var(--ivory)}
+.nav__toggle{display:none}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:120px var(--pad) 56px;max-width:var(--maxw);margin:0 auto;position:relative;
+}
+.hero__grid{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,6vw,80px);align-items:start}
+.hero__title{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(52px,10.5vw,148px);line-height:.86;letter-spacing:-.02em;margin:0;
+}
+.hero__title em{font-style:italic;color:var(--brass)}
+.hero__claim{
+  margin:34px 0 0;max-width:44ch;font-size:clamp(17px,1.6vw,21px);
+  color:#CFC9BE;line-height:1.55;
+}
+.hero__meta{
+  margin-top:44px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;
+}
+.hero__scroll{
+  position:absolute;left:var(--pad);bottom:26px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--mute);
+  text-transform:uppercase;text-decoration:none;
+}
+
+/* ---------- hero art ---------- */
+.hero{position:relative;isolation:isolate}
+.hero__grid{position:relative;z-index:2}
+.hero__scroll{z-index:2}
+.hero__art{position:absolute;top:0;right:0;bottom:0;width:min(50vw,700px);z-index:0;pointer-events:none}
+.hero__art img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;
+  filter:contrast(1.06) brightness(.82)}
+.hero__art::after{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to right,var(--ink) 0%,rgba(14,16,19,.86) 26%,rgba(14,16,19,0) 72%),
+    linear-gradient(to bottom,var(--ink) 0%,rgba(14,16,19,.35) 22%,rgba(14,16,19,0) 55%,var(--ink) 100%);}
+
+/* ---------- logo + team card ---------- */
+.hero__title{margin:0;line-height:0}
+.hero__title img{width:clamp(230px,32vw,430px);height:auto}
+.nav__mark{height:22px;width:auto}
+.nav__word{height:11px;width:auto}
+.nav__right{display:flex;align-items:center;gap:22px}
+.lang{display:flex;align-items:center;gap:6px;margin-left:18px;margin-right:auto;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#5C606A}
+.lang button{background:none;border:0;padding:2px 1px;cursor:pointer;color:var(--mute);
+  font:inherit;letter-spacing:inherit;transition:color .2s ease}
+.lang button:hover{color:var(--ivory)}
+.lang button.is-on{color:var(--ivory);border-bottom:1px solid var(--brass)}
+.nav__team{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;color:var(--ivory);border:1px solid var(--line);padding:8px 13px;
+  transition:border-color .2s ease,color .2s ease;
+}
+.nav__team:hover{border-color:var(--brass);color:var(--brass)}
+.teamcard{
+  display:flex;flex-direction:column;gap:22px;text-decoration:none;
+  border:1px solid var(--line);padding:clamp(22px,2.6vw,34px);
+  min-width:clamp(230px,24vw,300px);background:rgba(21,24,29,.66);backdrop-filter:blur(10px);
+  transition:border-color .3s ease,transform .3s ease;
+}
+.teamcard:hover{border-color:var(--brass);transform:translateY(-3px)}
+.teamcard__names{display:flex;flex-direction:column;gap:9px;
+  font-family:var(--display);font-size:clamp(18px,1.6vw,22px);line-height:1.1;color:var(--ivory)}
+.teamcard__cta{font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--brass)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1 !important;transform:none !important}
+  .teamcard:hover{transform:none}
+  .project__art:hover img{transform:none}
+}
+
+/* ---------- section headers ---------- */
+.section{padding:clamp(70px,9vw,130px) 0}
+.section__head{
+  display:flex;align-items:baseline;gap:clamp(16px,4vw,54px);
+  padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:clamp(38px,6vw,72px);
+}
+.section__num{
+  font-family:var(--display);font-size:clamp(26px,4vw,44px);color:var(--brass);
+  line-height:1;flex:0 0 auto;
+}
+.section__title{
+  font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,52px);
+  margin:0;line-height:1.02;letter-spacing:-.01em;flex:1 1 auto;
+}
+.section__title em{font-style:italic}
+.section__note{max-width:32ch;color:var(--mute);font-size:14px;line-height:1.5}
+
+/* ---------- projects ---------- */
+.slate{display:flex;flex-direction:column;gap:clamp(60px,9vw,120px)}
+.project{
+  display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);
+  gap:clamp(26px,5vw,74px);align-items:start;
+}
+.project--flip{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+.project--flip .project__art{order:2}
+.project__art{position:relative}
+.project__art img{
+  width:100%;max-height:min(78vh,700px);object-fit:cover;object-position:top;border:1px solid var(--line);
+  filter:saturate(.92) contrast(1.02);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s ease;
+}
+.project__art:hover img{transform:translateY(-6px);filter:saturate(1) contrast(1.04)}
+.project__plate{
+  aspect-ratio:2/2.9;border:1px solid var(--line);background:var(--ink-2);
+  display:flex;flex-direction:column;justify-content:space-between;padding:26px;
+  position:relative;overflow:hidden;
+}
+.project__plate::after{
+  content:"";position:absolute;inset:auto -30% -45% -30%;height:70%;
+  background:radial-gradient(ellipse at 50% 100%,rgba(176,141,87,.16),transparent 70%);
+}
+.project__plate .pl-mark{font-family:var(--display);font-size:clamp(38px,6vw,68px);line-height:.9;color:#3A3F49}
+.project__plate .pl-kind{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);position:relative;z-index:1}
+.project__no{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--brass);margin:0}
+.project__title{
+  font-family:var(--display);font-weight:400;font-size:clamp(34px,5.2vw,64px);
+  line-height:1;letter-spacing:-.015em;margin:12px 0 0;
+}
+.project__title em{font-style:italic}
+.project__logline{
+  font-size:clamp(18px,1.9vw,23px);line-height:1.45;color:#DCD6CB;margin:20px 0 0;max-width:36ch;
+}
+.project__body{margin:18px 0 0;color:var(--mute);max-width:56ch;font-size:16px}
+.project__body p{margin:0 0 12px}
+.specs{
+  margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px 26px;
+}
+.specs div{display:flex;flex-direction:column;gap:4px}
+.specs dt{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#63676F}
+.specs dd{margin:0;font-size:14.5px;color:#CFC9BE;line-height:1.4}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ivory)}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}
+
+.pq{margin:22px 0 0;padding-left:16px;border-left:1px solid var(--brass)}
+.pq p{font-family:var(--display);font-style:italic;font-size:17px;line-height:1.45;color:#CFC9BE;margin:0 0 7px}
+.pq cite{font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute)}
+
+/* ---------- studio ---------- */
+.studio{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,80px);align-items:start}
+.studio__lead{
+  font-family:var(--display);font-size:clamp(24px,3vw,38px);line-height:1.22;margin:0;font-weight:400;
+}
+.studio__lead em{font-style:italic;color:var(--brass)}
+.studio__text{color:var(--mute);font-size:16.5px}
+.studio__text p{margin:0 0 16px}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;
+  border-top:1px solid var(--line);padding-top:26px}
+.figures b{display:block;font-family:var(--display);font-size:clamp(24px,3vw,36px);font-weight:400}
+.figures span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- team ---------- */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.person{background:var(--ink);padding:clamp(24px,3.4vw,44px)}
+.person__role{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.person__name{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.8vw,34px);margin:10px 0 14px;line-height:1.05}
+.person__bio{color:var(--mute);font-size:15.5px;margin:0}
+.person__bio em{font-style:italic;color:#B6B0A6}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,6vw,80px)}
+.contact__big{
+  font-family:var(--display);font-size:clamp(30px,4.6vw,58px);line-height:1.05;margin:0;font-weight:400;
+}
+.contact__big a{color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(176,141,87,.35)}
+.contact__big a:hover{border-bottom-color:var(--brass)}
+.contact__cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.contact__cols h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0 0 10px;font-weight:500}
+.contact__cols p{margin:0 0 6px;font-size:15px;color:#CFC9BE}
+.contact__cols a{color:#CFC9BE;text-decoration:none;border-bottom:1px solid var(--line)}
+.contact__cols a:hover{color:var(--ivory);border-bottom-color:var(--brass)}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
+.footer__row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.footer__row p{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute)}
+.footer__row a{color:var(--mute);text-decoration:none}
+.footer__row a:hover{color:var(--ivory)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .hero__art{width:100%;left:0}
+  .hero__art img{object-position:60% 42%}
+  .hero__art::after{background:
+    linear-gradient(to bottom,rgba(14,16,19,.82) 0%,rgba(14,16,19,.9) 45%,var(--ink) 100%)}
+  .project,.studio,.contact{grid-template-columns:1fr}
+  .project--flip .project__art{order:0}
+  .project__art{max-width:340px}
+  .studio__lead{max-width:none}
+  .hero__grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .nav__links{display:none}
+  .nav__right{gap:10px}
+  .nav__word{display:none}
+  .nav__mark{height:26px}
+  .lang{margin-left:12px;font-size:10.5px}
+  .nav__team,.nav__toggle{padding:8px 10px}
+  .nav__links.is-open{
+    display:flex;flex-direction:column;gap:16px;position:absolute;top:100%;right:0;left:0;
+    background:var(--ink);border-bottom:1px solid var(--line);padding:22px var(--pad) 28px;
+  }
+  .nav__toggle{
+    display:block;background:none;border:1px solid var(--line);color:var(--ivory);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    padding:8px 12px;cursor:pointer;
+  }
+  .section__head{flex-direction:column;gap:10px}
+  .section__note{max-width:none}
+  .team,.contact__cols,.figures{grid-template-columns:1fr}
+  .figures{gap:22px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="Variante O, home">
+    <img class="nav__mark" src="assets/logo-mark.png" alt="">
+    <img class="nav__word" src="assets/logo-word.png" alt="Variante O">
+  </a>
+  <div class="lang" role="group" aria-label="Lingua">
+    <button type="button" data-lang="it" class="is-on" aria-pressed="true">IT</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="nav__right">
+    <nav>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#progetti">Progetti</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#diritti">Diritti</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+    <a class="nav__team" href="#team">Team</a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__art" aria-hidden="true"><img src="assets/hero-mountain.jpg" alt=""></div>
+    <div class="hero__grid">
+      <div>
+        <p class="eyebrow" style="margin:0 0 26px">Casa di produzione · Roma</p>
+        <h1 class="hero__title"><img src="assets/logo-lockup.png" alt="Variante O"></h1>
+        <p class="hero__claim">Produciamo cinema, serialità e documentari mettendo gli autori al centro del processo. Sviluppiamo IP originali e derivate.</p>
+        <div class="hero__meta">
+          <span class="eyebrow">Cinema</span>
+          <span class="eyebrow">Serialità</span>
+          <span class="eyebrow">Documentario</span>
+        </div>
+      </div>
+
+      <a class="teamcard" href="#team">
+        <span class="eyebrow">Il team</span>
+        <span class="teamcard__names">
+          <span>Daniele Rielli</span>
+          <span>Paolo Barberis</span>
+          <span>Crescenzo Abbate</span>
+          <span>Paolo Bernardelli</span>
+        </span>
+        <span class="teamcard__cta">Chi siamo →</span>
+      </a>
+    </div>
+    <a class="hero__scroll" href="#progetti">↓ I progetti in sviluppo</a>
+  </section>
+
+  <!-- PROGETTI -->
+  <section class="section wrap" id="progetti">
+    <div class="section__head">
+      <span class="section__num">I.</span>
+      <h2 class="section__title">I progetti <em>in sviluppo</em></h2>
+    </div>
+
+    <div class="slate">
+
+      <article class="project reveal">
+        <div class="project__art">
+          <img src="assets/infelice.jpg" alt="Immagine di riferimento del film L'Infelice" loading="lazy">
+        </div>
+        <div>
+          <p class="project__no">I —</p>
+          <h3 class="project__title">L'Infelice</h3>
+          <p class="project__logline">Ciano ha vent'anni, una vita che sembra una festa e un piano folle: recuperare un lampadario per la madre di un ex boss.</p>
+          <div class="project__body">
+            <p>È la storia di Ciano, un ventenne soprannominato «Beavita», le cui giornate sembrano tutte una festa ma nascondono una grande infelicità. Dopo l'ennesimo incidente, seguito da una settimana di terapia intensiva, decide di entrare volontariamente in una clinica di recupero: una villa palladiana sulla riviera del Brenta.</p>
+            <p>Qui incontra un ex boss pentito che, sotto falsa identità, lotta contro i fantasmi del proprio passato e il peso delle proprie colpe. Nel tentativo disperato di riconciliarsi con se stessi, tra i due nasce un rapporto che si sviluppa attorno a un obiettivo: recuperare a tutti i costi un vecchio lampadario che l'ex criminale ha promesso di restituire all'anziana madre. In questo piano insensato Ciano rielabora le proprie ferite, a partire dal rapporto con il padre e dal contesto che lo circonda.</p>
+            <p>Il film ha la struttura e il ritmo del dramedy e richiama la commedia all'italiana, con una vena di malinconia autentica sul peso della memoria e l'impossibilità del riscatto.</p>
+          </div>
+          <dl class="specs">
+            <div><dt>Formato</dt><dd>Lungometraggio</dd></div>
+            <div><dt>Stato</dt><dd><span class="status">In sviluppo</span></dd></div>
+            <div><dt>Soggetto e sceneggiatura</dt><dd>Sebastiano Facco e Paolo Bernardelli</dd></div>
+            <div><dt>Soggetto</dt><dd>Adriano Candiago</dd></div>
+            <div><dt>Co-produzione</dt><dd>360 Degrees</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project project--flip reveal">
+        <div class="project__art">
+          <img src="assets/stregone.jpg" alt="Copertina del romanzo Lo Stregone di Daniele Rielli, Mondadori" loading="lazy">
+        </div>
+        <div>
+          <p class="project__no">II —</p>
+          <h3 class="project__title">Lo Stregone</h3>
+          <p class="project__logline">Una notte, un ristorante, una brigata: il servizio che decide il destino del Bíos e del cuoco venerato come un profeta.</p>
+          <div class="project__body">
+            <p>Chi è davvero lo Stregone? C'è chi considera Francesco Minervini un visionario che ha cambiato il modo di intendere il cibo e chi un santone a capo di una setta, chi esalta la sua capacità di arrivare all'essenza stessa della vita, chi vede in lui un manipolatore, chi ricorda il suo primo ristorante andato in fiamme e chi farebbe qualsiasi cosa per assaggiare la sua cucina.</p>
+            <p>Di certo c'è che il Bíos — il suo locale — si appresta a vivere la notte più importante della sua storia, quella che deciderà se può continuare a esistere o se è destinato a scomparire, portandosi con sé il suo fondatore e i suoi segreti.</p>
+            <blockquote class="pq"><p>«Un romanzo polifonico, feroce e pietoso, contemporaneo e sorprendente.»</p><cite>Antonio Franchini</cite></blockquote>
+          </div>
+          <dl class="specs">
+            <div><dt>Formato</dt><dd>Lungometraggio</dd></div>
+            <div><dt>Stato</dt><dd><span class="status">In sviluppo</span></dd></div>
+            <div><dt>Tratto da</dt><dd>Il romanzo di Daniele Rielli — Mondadori, 2026</dd></div>
+            <div><dt>Sceneggiatura</dt><dd>Daniele Rielli</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project__art">
+          <img src="assets/limone.jpg" alt="Copertina del libro Volevo un tè al limone di Fabio Macaluso, Marsilio" loading="lazy">
+        </div>
+        <div>
+          <p class="project__no">III —</p>
+          <h3 class="project__title">Volevo un tè al limone</h3>
+          <p class="project__logline">La vita di un uomo raccontata dall'interno del disturbo bipolare: euforia, precipizio, ritorno.</p>
+          <div class="project__body">
+            <p>Un viaggio lucido e viscerale nel cuore del disturbo bipolare e del burnout manageriale. La storia del crollo del leader di una startup e della sua lotta per ricostruirsi dopo che il suo mondo è andato in pezzi.</p>
+            <blockquote class="pq"><p>«Il disturbo bipolare raccontato senza retorica, con onestà, ironia e coraggio.»</p><cite>Gianrico Carofiglio</cite></blockquote>
+            <blockquote class="pq"><p>«Una storia piena di luce e di grazia, che illumina il buio.»</p><cite>Concita De Gregorio</cite></blockquote>
+          </div>
+          <dl class="specs">
+            <div><dt>Formato</dt><dd>Lungometraggio</dd></div>
+            <div><dt>Stato</dt><dd><span class="status">In sviluppo</span></dd></div>
+            <div><dt>Tratto da</dt><dd>Il libro di Fabio Macaluso — Marsilio</dd></div>
+            <div><dt>Soggetto e sceneggiatura</dt><dd>Andrea Piva e Daniele Rielli</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project project--flip reveal">
+        <div class="project__art">
+          <img src="assets/peones.jpg" alt="Immagine di riferimento della serie L'ultimo dei Peones" loading="lazy">
+        </div>
+        <div>
+          <p class="project__no">IV —</p>
+          <h3 class="project__title">L'ultimo dei Peones</h3>
+          <p class="project__logline">L'ultimo sopravvissuto della Prima Repubblica deve restare in Parlamento a ogni costo: fuori lo aspetta il fallimento.</p>
+          <div class="project__body">
+            <p>Commedia seriale su un peone di lungo corso che scopre di avere un'unica cosa da perdere: l'indennità. Per conservare il seggio è disposto a cambiare gruppo, alleati e convinzioni, restando sempre perfettamente irrilevante.</p>
+            <p>Un ritratto comico del potere visto dall'ultima fila, dove la sopravvivenza è l'unica ideologia rimasta.</p>
+          </div>
+          <dl class="specs">
+            <div><dt>Formato</dt><dd>Serie TV · commedia</dd></div>
+            <div><dt>Stato</dt><dd><span class="status">In sviluppo</span></dd></div>
+            <div><dt>Creata da</dt><dd>Menotti</dd></div>
+            <div><dt>Genere</dt><dd>Commedia politica</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project__art">
+          <img src="assets/fuoco.jpg" alt="Copertina del romanzo Il Fuoco Invisibile di Daniele Rielli" loading="lazy">
+        </div>
+        <div>
+          <p class="project__no">V —</p>
+          <h3 class="project__title">Il Fuoco Invisibile</h3>
+          <p class="project__logline">Una scienziata timidissima e un vulcanico olivicoltore, alleati improbabili contro un batterio killer che sta distruggendo milioni di ulivi millenari.</p>
+          <div class="project__body">
+            <p>Si ritroveranno a combattere non solo la malattia, ma un'intera comunità che, istigata da complottisti, politici e giudici, rifiuta la verità e li accusa di essere gli untori.</p>
+            <p>Tratto dalle vere vicende dell'epidemia di Xylella in Puglia, raccontate nel romanzo finalista al Premio Strega 2024.</p>
+            <blockquote class="pq"><p>«Con la sua maniera avvincente di raccontare, Rielli ci fa capire come tante cosiddette catastrofi naturali siano in realtà catastrofi umane.»</p><cite>Emanuele Trevi</cite></blockquote>
+            <blockquote class="pq"><p>«Un racconto a varie prospettive che si legge come un thriller e unisce il brio di certe indagini del New Yorker alla tendenza riflessiva intima e problematizzante dei reportage di Emmanuel Carrère.»</p><cite>Vincenzo Latronico</cite></blockquote>
+          </div>
+          <dl class="specs">
+            <div><dt>Formato</dt><dd>Serie TV</dd></div>
+            <div><dt>Stato</dt><dd><span class="status">In sviluppo</span></dd></div>
+            <div><dt>Tratto da</dt><dd>Il romanzo di Daniele Rielli — Rizzoli, 2023</dd></div>
+            <div><dt>Sceneggiatura</dt><dd>Daniele Rielli e Menotti</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project project--flip reveal">
+        <div class="project__art">
+          <img src="assets/passenger.jpg" alt="Copertina del numero milanese di The Passenger, Iperborea" loading="lazy">
+        </div>
+        <div>
+          <p class="project__no">VI —</p>
+          <h3 class="project__title">The Passenger</h3>
+          <p class="project__logline">Una città per episodio, tre storie che la attraversano: la collana di reportage diventa serie.</p>
+          <div class="project__body">
+            <p>Dalla collana di Iperborea — oltre quaranta numeri e centinaia di migliaia di copie vendute — una serie che ne porta sullo schermo il metodo: finestre sulla storia collettiva del luogo, affidate alle voci di scrittori, esperti e testimoni.</p>
+            <p>Uno sguardo diverso sui territori.</p>
+          </div>
+          <dl class="specs">
+            <div><dt>Formato</dt><dd>Serie documentaria · 10 × 50′</dd></div>
+            <div><dt>Stato</dt><dd><span class="status">In sviluppo</span></dd></div>
+            <div><dt>Tratto da</dt><dd>La collana <em>The Passenger</em> — Iperborea</dd></div>
+            <div><dt>Trattamento</dt><dd>Paolo Bernardelli e Daniele Rielli</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project__art">
+          <img src="assets/serafini.jpg" alt="Tavola dal Codex Seraphinianus di Luigi Serafini" loading="lazy">
+        </div>
+        <div>
+          <p class="project__no">VII —</p>
+          <h3 class="project__title">Lost Domus</h3>
+          <p class="project__logline">Ritratto dell'artista che ha scritto un'enciclopedia in una lingua che nessuno sa leggere.</p>
+          <div class="project__body">
+            <p>Un documentario su Luigi Serafini, autore del best seller globale <em>Codex Seraphinianus</em>: architetto, designer, disegnatore di un mondo parallelo affascinante, geniale e misterioso.</p>
+            <p>Il film parte dalla casa-opera in cui Serafini vive — e che oggi è minacciata — per indagare il suo universo e la sua biografia. In coproduzione con Giovanni Fantoni Modena.</p>
+          </div>
+          <dl class="specs">
+            <div><dt>Formato</dt><dd>Documentario</dd></div>
+            <div><dt>Stato</dt><dd><span class="status">In sviluppo</span></dd></div>
+            <div><dt>Regia</dt><dd>Giovanni Fantoni Modena</dd></div>
+            <div><dt>Co-produzione</dt><dd>Giovanni Fantoni Modena</dd></div>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- STUDIO -->
+  <section class="section wrap" id="studio">
+    <div class="section__head">
+      <span class="section__num">II.</span>
+      <h2 class="section__title">Lo <em>studio</em></h2>
+      <p class="section__note">Chi siamo e come lavoriamo sui progetti.</p>
+    </div>
+
+    <div class="studio">
+      <div>
+        <p class="studio__lead">Siamo una società di produzione nata per mettere <em>gli autori</em> al centro del processo creativo, e per accompagnarli dalla prima idea fino al mercato internazionale.</p>
+      </div>
+      <div class="studio__text">
+        <p>Variante O lavora su soggetti e sceneggiature originali e su adattamenti di opere letterarie di cui controlla i diritti. Ogni progetto nasce da una voce riconoscibile — uno scrittore, un regista, un giornalista.</p>
+        <p>Ci occupiamo dell'intero percorso: acquisizione dei diritti, sviluppo editoriale, costruzione del pacchetto produttivo, ricerca di partner e co-produttori, accesso ai fondi selettivi e ai mercati internazionali.</p>
+        <p>Variante O è un marchio di Ornella Studio S.r.l. e ha sede a Roma, dove condivide gli spazi di Studio 33, luogo di produzione e di programmazione culturale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SQUADRA -->
+  <section class="section wrap" id="team">
+    <div class="section__head">
+      <span class="section__num">III.</span>
+      <h2 class="section__title">Il <em>team</em></h2>
+    </div>
+
+    <div class="team">
+      <article class="person reveal">
+        <p class="person__role">Co-founder · Head of Content</p>
+        <h3 class="person__name">Daniele Rielli</h3>
+        <p class="person__bio">Scrittore, sceneggiatore e autore teatrale. Ha esordito con <em>Lascia stare la gallina</em> (2015), pubblicato <em>Storie dal mondo nuovo</em> (Adelphi) e <em>Odio</em> (Mondadori); con <em>Il Fuoco Invisibile</em> è entrato nella dozzina del Premio Strega 2024 e ha vinto il Premio Sandro Onofri. Ha scritto e diretto il documentario <em>Hockeytown</em> e collaborato ai soggetti di serie per <em>The Net</em> e <em>Brennero</em>. Conduce <em>PDR</em>, tra i podcast italiani più seguiti. In Variante O dirige i progetti creativi ed editoriali.</p>
+      </article>
+
+      <article class="person reveal">
+        <p class="person__role">Co-founder</p>
+        <h3 class="person__name">Paolo Barberis</h3>
+        <p class="person__bio">Tra i fondatori dell'internet italiana. Dopo aver fondato e venduto Dada si è dedicato all'attività di investitore, anche attraverso l'incubatore Nana Bianca. È stato consigliere per la tecnologia del Presidente del Consiglio. Tra le società che ha contribuito a far crescere ci sono Depop e Musixmatch. Ha fondato Variante O insieme a Daniele Rielli per costruire una voce nuova nella produzione cinematografica e televisiva.</p>
+      </article>
+
+      <article class="person reveal">
+        <p class="person__role">COO</p>
+        <h3 class="person__name">Crescenzo Abbate</h3>
+        <p class="person__bio">Manager e creativo con una lunga esperienza nei media digitali. Ha fondato l'agenzia creativa Xister, guidandone lo sviluppo in Italia e all'estero fino all'acquisizione da parte del gruppo Reply, ed è stato partner e COO di una società specializzata in branded e original podcast. In Variante O si occupa della crescita dell'azienda e dello sviluppo produttivo dei progetti.</p>
+      </article>
+
+      <article class="person reveal">
+        <p class="person__role">Head of Non-Fiction</p>
+        <h3 class="person__name">Paolo Bernardelli</h3>
+        <p class="person__bio">Scrittore, sceneggiatore e regista. Ha lavorato come giornalista per <em>Il Resto del Carlino</em> e <em>Il Gazzettino</em>. Come sceneggiatore ha firmato <em>Zeta</em> e le docuserie Netflix <em>SanPa</em> e <em>Il Principe</em>; ha scritto e diretto <em>La Mala. Banditi a Milano</em> ed è stato executive producer per Sky Documentaries. Ha pubblicato i romanzi <em>Come non ci fosse un domani</em> e <em>Lo schema Ponzi</em>. In Variante O segue i documentari e i progetti di non fiction.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- DIRITTI + CONTATTI -->
+  <section class="section wrap" id="diritti">
+    <div class="section__head">
+      <span class="section__num">IV.</span>
+      <h2 class="section__title">Diritti e <em>contatti</em></h2>
+      <p class="section__note">Proposte, co-produzioni, diritti internazionali.</p>
+    </div>
+
+    <div class="contact" id="contatti">
+      <div>
+        <p class="contact__big">Se avete un progetto o volete parlare dei nostri, scriveteci a <a href="mailto:produzione@variante-o.com">produzione@variante-o.com</a></p>
+      </div>
+      <div class="contact__cols">
+        <div>
+          <h4>Sede</h4>
+          <p>Ornella Studio S.r.l.<br>Via della Paglia 33<br>00153 Roma</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer wrap">
+  <div class="footer__row">
+    <p>© MMXXVI Variante O · Ornella Studio S.r.l. — Tutti i diritti riservati</p>
+    <p>Roma</p>
+    <p><a href="#top">Torna su ↑</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('is-stuck', window.scrollY > 12); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? window.__vo_label('close') : window.__vo_label('menu');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      links.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = window.__vo_label('menu');
+    }
+  });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+
+<script id="i18n">
+(function(){
+  var DICT = {"<a href=\"#progetti\">Progetti</a>": "<a href=\"#progetti\">Projects</a>", "<a href=\"#studio\">Studio</a>": "<a href=\"#studio\">Studio</a>", "<a href=\"#diritti\">Diritti</a>": "<a href=\"#diritti\">Rights</a>", "<a href=\"#contatti\">Contatti</a>": "<a href=\"#contatti\">Contact</a>", "Casa di produzione · Roma": "Production company · Rome", "Produciamo cinema, serialità e documentari mettendo gli autori al centro del processo. Sviluppiamo IP originali e derivate.": "We produce film, series and documentaries, putting authors at the centre of the process. We develop original and adapted IP.", "Cinema": "Film", "Serialità": "Series", "Documentario": "Documentary", "Il team": "The team", "Chi siamo →": "About us →", "I progetti <em>in sviluppo</em>": "Projects <em>in development</em>", "Ciano ha vent'anni, una vita che sembra una festa e un piano folle: recuperare un lampadario per la madre di un ex boss.": "Ciano is twenty, his life looks like one long party, and he has a mad plan: to retrieve a chandelier for an ex-mobster’s mother.", "È la storia di Ciano, un ventenne soprannominato «Beavita», le cui giornate sembrano tutte una festa ma nascondono una grande infelicità. Dopo l'ennesimo incidente, seguito da una settimana di terapia intensiva, decide di entrare volontariamente in una clinica di recupero: una villa palladiana sulla riviera del Brenta.": "The story of Ciano, a twenty-year-old nicknamed «Beavita», whose days all look like a party but conceal a deep unhappiness. After yet another accident, followed by a week in intensive care, he checks himself into a rehab clinic: a Palladian villa on the Brenta riviera.", "Qui incontra un ex boss pentito che, sotto falsa identità, lotta contro i fantasmi del proprio passato e il peso delle proprie colpe. Nel tentativo disperato di riconciliarsi con se stessi, tra i due nasce un rapporto che si sviluppa attorno a un obiettivo: recuperare a tutti i costi un vecchio lampadario che l'ex criminale ha promesso di restituire all'anziana madre. In questo piano insensato Ciano rielabora le proprie ferite, a partire dal rapporto con il padre e dal contesto che lo circonda.": "There he meets a former mob boss turned state witness who, under a false identity, is fighting the ghosts of his past and the weight of his own guilt. In their desperate attempt to make peace with themselves, a bond forms around a single goal: to retrieve, at any cost, an old chandelier the ex-criminal promised to return to his elderly mother. Through this senseless plan Ciano works through his own wounds, starting with his father and the world around him.", "Il film ha la struttura e il ritmo del dramedy e richiama la commedia all'italiana, con una vena di malinconia autentica sul peso della memoria e l'impossibilità del riscatto.": "The film has the structure and pace of a dramedy and echoes the Italian commedia all’italiana, with a genuine streak of melancholy about the weight of memory and the impossibility of redemption.", "Una notte, un ristorante, una brigata: il servizio che decide il destino del Bíos e del cuoco venerato come un profeta.": "One night, one restaurant, one brigade: the service that will decide the fate of the Bíos and of the chef worshipped as a prophet.", "Chi è davvero lo Stregone? C'è chi considera Francesco Minervini un visionario che ha cambiato il modo di intendere il cibo e chi un santone a capo di una setta, chi esalta la sua capacità di arrivare all'essenza stessa della vita, chi vede in lui un manipolatore, chi ricorda il suo primo ristorante andato in fiamme e chi farebbe qualsiasi cosa per assaggiare la sua cucina.": "Who is the Sorcerer really? Some see Francesco Minervini as a visionary who changed the way we think about food, others as a guru at the head of a cult; some praise his ability to reach the very essence of life, others see a manipulator; some remember his first restaurant going up in flames, and some would do anything to taste his cooking.", "Di certo c'è che il Bíos — il suo locale — si appresta a vivere la notte più importante della sua storia, quella che deciderà se può continuare a esistere o se è destinato a scomparire, portandosi con sé il suo fondatore e i suoi segreti.": "What is certain is that the Bíos — his restaurant — is about to live the most important night of its history: the one that will decide whether it can go on existing or is bound to disappear, taking its founder and his secrets with it.", "«Un romanzo polifonico, feroce e pietoso, contemporaneo e sorprendente.»": "«A polyphonic novel, ferocious and merciful, contemporary and surprising.»", "Il romanzo di Daniele Rielli — Mondadori, 2026": "The novel by Daniele Rielli — Mondadori, 2026", "La vita di un uomo raccontata dall'interno del disturbo bipolare: euforia, precipizio, ritorno.": "A man’s life told from inside bipolar disorder: euphoria, collapse, return.", "Un viaggio lucido e viscerale nel cuore del disturbo bipolare e del burnout manageriale. La storia del crollo del leader di una startup e della sua lotta per ricostruirsi dopo che il suo mondo è andato in pezzi.": "A lucid, visceral journey into bipolar disorder and managerial burnout. The story of a startup leader’s collapse and of his struggle to rebuild himself after his world falls apart.", "«Il disturbo bipolare raccontato senza retorica, con onestà, ironia e coraggio.»": "«Bipolar disorder told without rhetoric, with honesty, irony and courage.»", "«Una storia piena di luce e di grazia, che illumina il buio.»": "«A story full of light and grace, one that illuminates the dark.»", "Il libro di Fabio Macaluso — Marsilio": "The book by Fabio Macaluso — Marsilio", "L'ultimo sopravvissuto della Prima Repubblica deve restare in Parlamento a ogni costo: fuori lo aspetta il fallimento.": "The last survivor of Italy’s First Republic must keep his seat in Parliament at any cost: bankruptcy is waiting for him outside.", "Commedia seriale su un peone di lungo corso che scopre di avere un'unica cosa da perdere: l'indennità. Per conservare il seggio è disposto a cambiare gruppo, alleati e convinzioni, restando sempre perfettamente irrilevante.": "A comedy series about a long-serving backbencher who discovers he has only one thing left to lose: his parliamentary allowance. To hold on to his seat he is willing to change party, allies and convictions, remaining perfectly irrelevant throughout.", "Un ritratto comico del potere visto dall'ultima fila, dove la sopravvivenza è l'unica ideologia rimasta.": "A comic portrait of power seen from the back row, where survival is the only ideology left.", "Serie TV · commedia": "TV series · comedy", "Commedia politica": "Political comedy", "Una scienziata timidissima e un vulcanico olivicoltore, alleati improbabili contro un batterio killer che sta distruggendo milioni di ulivi millenari.": "A painfully shy scientist and a volcanic olive grower form an unlikely alliance against a killer bacterium destroying millions of thousand-year-old olive trees.", "Si ritroveranno a combattere non solo la malattia, ma un'intera comunità che, istigata da complottisti, politici e giudici, rifiuta la verità e li accusa di essere gli untori.": "They will find themselves fighting not only the disease, but an entire community that — egged on by conspiracy theorists, politicians and judges — refuses the truth and accuses them of spreading the plague.", "Tratto dalle vere vicende dell'epidemia di Xylella in Puglia, raccontate nel romanzo finalista al Premio Strega 2024.": "Based on the true events of the Xylella epidemic in Puglia, recounted in the novel shortlisted for the 2024 Premio Strega.", "«Con la sua maniera avvincente di raccontare, Rielli ci fa capire come tante cosiddette catastrofi naturali siano in realtà catastrofi umane.»": "«With his gripping way of telling a story, Rielli makes us understand how many so-called natural disasters are in fact human ones.»", "«Un racconto a varie prospettive che si legge come un thriller e unisce il brio di certe indagini del New Yorker alla tendenza riflessiva intima e problematizzante dei reportage di Emmanuel Carrère.»": "«A multi-perspective account that reads like a thriller, combining the verve of certain New Yorker investigations with the intimate, questioning bent of Emmanuel Carrère’s reportage.»", "Serie TV": "TV series", "Il romanzo di Daniele Rielli — Rizzoli, 2023": "The novel by Daniele Rielli — Rizzoli, 2023", "Daniele Rielli e Menotti": "Daniele Rielli and Menotti", "Una città per episodio, tre storie che la attraversano: la collana di reportage diventa serie.": "One city per episode, three stories running through it: the reportage series comes to the screen.", "Dalla collana di Iperborea — oltre quaranta numeri e centinaia di migliaia di copie vendute — una serie che ne porta sullo schermo il metodo: finestre sulla storia collettiva del luogo, affidate alle voci di scrittori, esperti e testimoni.": "From the Iperborea series — more than forty issues and hundreds of thousands of copies sold — a show that brings its method to the screen: windows onto the collective history of a place, opened by writers, experts and witnesses.", "Uno sguardo diverso sui territori.": "A different way of looking at places.", "Serie documentaria · 10 × 50′": "Documentary series · 10 × 50′", "La collana <em>The Passenger</em> — Iperborea": "The <em>The Passenger</em> series — Iperborea", "Paolo Bernardelli e Daniele Rielli": "Paolo Bernardelli and Daniele Rielli", "Ritratto dell'artista che ha scritto un'enciclopedia in una lingua che nessuno sa leggere.": "Portrait of the artist who wrote an encyclopaedia in a language nobody can read.", "Un documentario su Luigi Serafini, autore del best seller globale <em>Codex Seraphinianus</em>: architetto, designer, disegnatore di un mondo parallelo affascinante, geniale e misterioso.": "A documentary on Luigi Serafini, author of the global bestseller <em>Codex Seraphinianus</em>: architect, designer and draughtsman of a parallel world at once fascinating, brilliant and mysterious.", "Il film parte dalla casa-opera in cui Serafini vive — e che oggi è minacciata — per indagare il suo universo e la sua biografia. In coproduzione con Giovanni Fantoni Modena.": "The film starts from the house-artwork where Serafini lives — now under threat — to explore his universe and his life. Co-produced with Giovanni Fantoni Modena.", "Formato": "Format", "Lungometraggio": "Feature film", "Stato": "Status", "<span class=\"status\">In sviluppo</span>": "<span class=\"status\">In development</span>", "Soggetto e sceneggiatura": "Story and screenplay", "Sebastiano Facco e Paolo Bernardelli": "Sebastiano Facco and Paolo Bernardelli", "Soggetto": "Story", "Co-produzione": "Co-production", "Tratto da": "Based on", "Sceneggiatura": "Screenplay", "Creata da": "Created by", "Genere": "Genre", "Trattamento": "Treatment", "Regia": "Directed by", "Andrea Piva e Daniele Rielli": "Andrea Piva and Daniele Rielli", "Lo <em>studio</em>": "The <em>studio</em>", "Chi siamo e come lavoriamo sui progetti.": "Who we are and how we work on projects.", "Siamo una società di produzione nata per mettere <em>gli autori</em> al centro del processo creativo, e per accompagnarli dalla prima idea fino al mercato internazionale.": "We are a production company built to put <em>authors</em> at the centre of the creative process, and to stay with them from the first idea to the international market.", "Variante O lavora su soggetti e sceneggiature originali e su adattamenti di opere letterarie di cui controlla i diritti. Ogni progetto nasce da una voce riconoscibile — uno scrittore, un regista, un giornalista.": "Variante O works on original stories and screenplays and on adaptations of literary works whose rights it controls. Every project starts from a recognisable voice — a writer, a director, a journalist.", "Ci occupiamo dell'intero percorso: acquisizione dei diritti, sviluppo editoriale, costruzione del pacchetto produttivo, ricerca di partner e co-produttori, accesso ai fondi selettivi e ai mercati internazionali.": "We handle the whole path: rights acquisition, editorial development, packaging, partner and co-producer search, access to selective funds and international markets.", "Variante O è un marchio di Ornella Studio S.r.l. e ha sede a Roma, dove condivide gli spazi di Studio 33, luogo di produzione e di programmazione culturale.": "Variante O is a brand of Ornella Studio S.r.l. and is based in Rome, where it shares the premises of Studio 33, a production base and cultural venue.", "Il <em>team</em>": "The <em>team</em>", "Scrittore, sceneggiatore e autore teatrale. Ha esordito con <em>Lascia stare la gallina</em> (2015), pubblicato <em>Storie dal mondo nuovo</em> (Adelphi) e <em>Odio</em> (Mondadori); con <em>Il Fuoco Invisibile</em> è entrato nella dozzina del Premio Strega 2024 e ha vinto il Premio Sandro Onofri. Ha scritto e diretto il documentario <em>Hockeytown</em> e collaborato ai soggetti di serie per <em>The Net</em> e <em>Brennero</em>. Conduce <em>PDR</em>, tra i podcast italiani più seguiti. In Variante O dirige i progetti creativi ed editoriali.": "Writer, screenwriter and playwright. He made his debut with <em>Lascia stare la gallina</em> (2015) and published <em>Storie dal mondo nuovo</em> (Adelphi) and <em>Odio</em> (Mondadori); <em>Il Fuoco Invisibile</em> was longlisted for the 2024 Premio Strega and won the Premio Sandro Onofri. He wrote and directed the documentary <em>Hockeytown</em> and contributed to the stories of the series <em>The Net</em> and <em>Brennero</em>. He hosts <em>PDR</em>, one of Italy’s most followed podcasts. At Variante O he leads creative and editorial development.", "Tra i fondatori dell'internet italiana. Dopo aver fondato e venduto Dada si è dedicato all'attività di investitore, anche attraverso l'incubatore Nana Bianca. È stato consigliere per la tecnologia del Presidente del Consiglio. Tra le società che ha contribuito a far crescere ci sono Depop e Musixmatch. Ha fondato Variante O insieme a Daniele Rielli per costruire una voce nuova nella produzione cinematografica e televisiva.": "One of the founders of the Italian internet. After founding and selling Dada he became an investor, including through the Nana Bianca incubator. He served as technology adviser to the Italian Prime Minister. Companies he helped grow include Depop and Musixmatch. He founded Variante O with Daniele Rielli to build a new voice in film and television production.", "Manager e creativo con una lunga esperienza nei media digitali. Ha fondato l'agenzia creativa Xister, guidandone lo sviluppo in Italia e all'estero fino all'acquisizione da parte del gruppo Reply, ed è stato partner e COO di una società specializzata in branded e original podcast. In Variante O si occupa della crescita dell'azienda e dello sviluppo produttivo dei progetti.": "A manager and creative with long experience in digital media. He founded the creative agency Xister, leading its growth in Italy and abroad up to its acquisition by the Reply group, and was partner and COO of a company specialising in branded and original podcasts. At Variante O he oversees the growth of the company and the production development of its projects.", "Scrittore, sceneggiatore e regista. Ha lavorato come giornalista per <em>Il Resto del Carlino</em> e <em>Il Gazzettino</em>. Come sceneggiatore ha firmato <em>Zeta</em> e le docuserie Netflix <em>SanPa</em> e <em>Il Principe</em>; ha scritto e diretto <em>La Mala. Banditi a Milano</em> ed è stato executive producer per Sky Documentaries. Ha pubblicato i romanzi <em>Come non ci fosse un domani</em> e <em>Lo schema Ponzi</em>. In Variante O segue i documentari e i progetti di non fiction.": "Writer, screenwriter and director. He worked as a journalist for <em>Il Resto del Carlino</em> and <em>Il Gazzettino</em>. As a screenwriter he wrote <em>Zeta</em> and the Netflix docuseries <em>SanPa</em> and <em>Il Principe</em>; he wrote and directed <em>La Mala. Banditi a Milano</em> and was an executive producer for Sky Documentaries. He has published the novels <em>Come non ci fosse un domani</em> and <em>Lo schema Ponzi</em>. At Variante O he oversees documentaries and non-fiction.", "Diritti e <em>contatti</em>": "Rights and <em>contact</em>", "Proposte, co-produzioni, diritti internazionali.": "Submissions, co-productions, international rights.", "Se avete un progetto o volete parlare dei nostri, scriveteci a <a href=\"mailto:produzione@variante-o.com\">produzione@variante-o.com</a>": "If you have a project, or want to talk about ours, write to us at <a href=\"mailto:produzione@variante-o.com\">produzione@variante-o.com</a>", "Sede": "Office", "Ornella Studio S.r.l.<br>Via della Paglia 33<br>00153 Roma": "Ornella Studio S.r.l.<br>Via della Paglia 33<br>00153 Rome, Italy", "© MMXXVI Variante O · Ornella Studio S.r.l. — Tutti i diritti riservati": "© MMXXVI Variante O · Ornella Studio S.r.l. — All rights reserved", "Roma": "Rome", "<a href=\"#top\">Torna su ↑</a>": "<a href=\"#top\">Back to top ↑</a>", "↓ I progetti in sviluppo": "↓ Projects in development"};
+  var SEL = 'h1,h2,h3,h4,p,span,dt,dd,cite,li,a';
+  var nodes = [];
+  document.querySelectorAll(SEL).forEach(function(el){
+    var k = el.innerHTML.trim();
+    if(DICT[k] !== undefined){ el.dataset.it = el.innerHTML; nodes.push(el); }
+  });
+  var META = {
+    it: {title:'Variante O — Casa di produzione',
+         desc:'Variante O è una casa di produzione cinematografica e televisiva che mette gli autori al centro. Sviluppiamo IP originali e derivate.',
+         menu:'Menu', close:'Chiudi'},
+    en: {title:'Variante O — Production company',
+         desc:'Variante O is a film and television production company that puts authors first. We develop original and adapted IP.',
+         menu:'Menu', close:'Close'}
+  };
+  var current = 'it';
+  var toggle = document.getElementById('navToggle');
+  var desc = document.querySelector('meta[name="description"]');
+
+  function apply(lang){
+    current = lang;
+    nodes.forEach(function(el){
+      var k = el.dataset.it.trim();
+      el.innerHTML = (lang === 'en') ? DICT[k] : el.dataset.it;
+    });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    if(desc) desc.setAttribute('content', META[lang].desc);
+    if(toggle && toggle.getAttribute('aria-expanded') !== 'true'){ toggle.textContent = META[lang].menu; }
+    document.querySelectorAll('.lang button').forEach(function(b){
+      var on = b.dataset.lang === lang;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    try{ history.replaceState(null, '', lang === 'en' ? '?lang=en' : location.pathname); }catch(e){}
+  }
+  window.__vo_lang = function(){ return current; };
+  window.__vo_label = function(k){ return META[current][k]; };
+
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.dataset.lang); });
+  });
+  if(/[?&]lang=en/.test(location.search) || /^en\b/i.test((navigator.language||'')) && /[?&]lang=/.test(location.search)){
+    apply('en');
+  }
+})();
+</script>
+</body>
+</html>
